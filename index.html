@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Drive - Estúdios Monkey Style</title>
+    <!-- Inclui o Tailwind CSS para um design moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inclui a fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Oculta a barra de rolagem mas permite o scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none; /* IE e Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-[#101014] text-white min-h-screen flex flex-col md:flex-row">
+    
+    <!-- Sidebar - Barra Lateral de Navegação -->
+    <aside class="w-full md:w-64 bg-[#18181D] md:h-screen p-6 flex flex-col no-scrollbar overflow-y-auto md:sticky md:top-0">
+        <!-- Título do Drive -->
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center">
+                <!-- Ícone de drive -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-[#FF6B00] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 12.75 12 2.25l9.75 10.5M12 19.5v-7.5" />
+                </svg>
+                <h1 class="text-2xl font-bold text-white">Meu Drive</h1>
+            </div>
+            <!-- Botão do menu para mobile -->
+            <button id="mobile-menu-button" class="md:hidden p-2 text-gray-400 hover:bg-gray-800 rounded-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu de navegação -->
+        <nav id="mobile-menu" class="hidden md:block flex-grow">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded-xl text-white bg-[#FF6B00] hover:bg-opacity-90 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2-2m-2 2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        Meu Drive
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded-xl text-gray-400 hover:bg-[#2A2A33] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-5M17 12l-5 5m5-5l5-5" />
+                        </svg>
+                        Compartilhado comigo
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded-xl text-gray-400 hover:bg-[#2A2A33] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Recentes
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded-xl text-gray-400 hover:bg-[#2A2A33] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        Lixeira
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Área de Conteúdo Principal -->
+    <div id="main-content" class="flex-grow flex flex-col p-6 md:p-10 bg-[#101014]">
+        <!-- Barra superior -->
+        <header class="flex items-center justify-between mb-8">
+            <!-- Barra de pesquisa -->
+            <div class="relative w-full max-w-lg hidden md:block">
+                <input type="text" placeholder="Pesquisar..." class="w-full pl-12 pr-4 py-3 rounded-xl bg-[#18181D] border border-[#2A2A33] text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-500 absolute left-4 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607z" />
+                </svg>
+            </div>
+            <!-- Perfil do utilizador e botões -->
+            <div class="flex items-center ml-auto">
+                 <button class="flex items-center justify-center bg-[#FF6B00] text-gray-900 font-bold px-4 py-2 rounded-xl text-sm md:text-base transition duration-300 transform hover:scale-105 shadow-md mr-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 md:mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15M4.5 12h15" />
+                    </svg>
+                    <span class="hidden md:inline">Criar Novo</span>
+                </button>
+                <div class="flex items-center ml-4 cursor-pointer">
+                    <img class="w-10 h-10 rounded-full object-cover border-2 border-gray-600" src="https://placehold.co/40x40/FF6B00/ffffff?text=U" alt="Perfil do utilizador">
+                </div>
+            </div>
+        </header>
+
+        <!-- Seção de pastas em cartões (Conteúdo dinâmico) -->
+        <div id="dynamic-content"></div>
+    </div>
+    
+    <!-- Botão flutuante para mobile, oculto no desktop -->
+    <button class="fixed bottom-6 right-6 md:hidden bg-[#FF6B00] text-gray-900 p-4 rounded-full shadow-lg hover:bg-opacity-90 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m-4.5-7.5h9" />
+        </svg>
+    </button>
+
+    <!-- Caixa de mensagem e overlay (adicionados para a demonstração) -->
+    <div id="message-box" class="message-box">
+        <h3 id="message-title" class="text-xl font-bold mb-2"></h3>
+        <p id="message-text">Esta pasta está vazia.</p>
+        <button onclick="closeMessageBox()">OK</button>
+    </div>
+    <div id="overlay" class="overlay"></div>
+    
+    <!-- Script para o menu mobile e a funcionalidade da caixa de mensagem -->
+    <script>
+        const mainContent = document.getElementById('dynamic-content');
+        
+        // Links das 30 pastas
+        const driveLinks_30 = [
+            "https://drive.google.com/drive/folders/1OygpjzIQ7xO-IthqL8d8UnB00-0SN_xX",
+            "https://drive.google.com/drive/folders/1YtkbxT3Jc84lKENsGpLosvx2ljlBjFU-",
+            "https://drive.google.com/drive/folders/1NoKDwswPqd3Jl5T-hf6mjjp8JzL6HIi8",
+            "https://drive.google.com/drive/folders/1Mwqq3QImJBpH4n8M5nCfOnRCe5rVYbDp",
+            "https://drive.google.com/drive/folders/1ZIa5GvOvb5o2cO46mgBFXKaP5tMUP3Qr",
+            "https://drive.google.com/drive/folders/1CXTyl3gri4fuUNZ7g6Hr29nAZRU9qRc3",
+            "https://drive.google.com/drive/folders/1sBcI5KNBKheOJgyPF1wg59DS4lKgG9EC",
+            "https://drive.google.com/drive/folders/1X9Da_rt87pUwEE5TuObqeYDQfVRSpm7H",
+            "https://drive.google.com/drive/folders/1Y8mQd0eHd6_X4WvGlHhdEyqMMip5Qrhq",
+            "https://drive.google.com/drive/folders/1OjsKhHD7jRgWdszMkUKuFoJTlT7UPGhQ",
+            "https://drive.google.com/drive/folders/1TcwZQ9Qo3tcgeDUlyGn6pad1HTTJOaXb",
+            "https://drive.google.com/drive/folders/1E8GRqr771zF5crlNFnOlA8Uf9vKrA5DA",
+            "https://drive.google.com/drive/folders/1D-7jhOFtJC59ohH6FV2yE7woYbJiVnTP",
+            "https://drive.google.com/drive/folders/1o_4z6I2tB_o-9PmxCnF9Ru_2U64ajVH_",
+            "https://drive.google.com/drive/folders/1nbbS8-rjMjF7-q8fAU-f1ZZ-kUxq4_nJ",
+            "https://drive.google.com/drive/folders/12iz4uRcv6oHsrLoO_7lKHKXJemAlT1eM",
+            "https://drive.google.com/drive/folders/1GKK92IqCv8BPOuhzG7RVfXhTYI_c4wfN",
+            "https://drive.google.com/drive/folders/1W0Bc78Hq-FsV48uXVwogOo1rGFxu1PSA",
+            "https://drive.google.com/drive/folders/1OkUlEJCQhoyGd6Y1uPV3UogEso2k_Zuy",
+            "https://drive.google.com/drive/folders/173mThr4D7bBVB2fr8Ru3UAAsFjhemN0L",
+            "https://drive.google.com/drive/folders/1_2KGJWLtQtiF9gacYfvFSEW1iKWwMyjN",
+            "https://drive.google.com/drive/folders/1QVFDnN1du4hJjPf8bPEHqY3OBxvWlsYz",
+            "https://drive.google.com/drive/folders/1_YCqWgrr7ejJ72ICxch3X9W0tz7CLKZC",
+            "https://drive.google.com/drive/folders/1oxEv6GEv3uOaz6zJP3dXPYsAzN20kdr_",
+            "https://drive.google.com/drive/folders/1USIDS3DVDTw1Jb7JFYDg5OWE2JgxfcUF",
+            "https://drive.google.com/drive/folders/18O2ETHGSpEYurI6p1xnv5ed6f5YT-JKB",
+            "https://drive.google.com/drive/folders/1rEIDKMrSftnsyY3kAH0XqH1tcWv9QQ2t",
+            "https://drive.google.com/drive/folders/1NMZGNHCiTRV6tLjqDmvwNHyzRA19n8Ze",
+            "https://drive.google.com/drive/folders/1o4c9dLth_9812I0UxYUZEpSAgbgVYPQa",
+            "https://drive.google.com/drive/folders/1v_FDT-BTRq1-687fP5I0RIwewQYv5t9G"
+        ];
+        
+        // Links das 17 pastas
+        const driveLinks_17 = [
+            "https://onedrive.live.com/?redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvcyFBbkd1V2NPREJOa2lncDkwNm9iZTV0YWQ4UTlQckE%5FZT1qUUYwcms&id=22D90483C359AE71%2136852&cid=22D90483C359AE71",
+            "https://drive.google.com/drive/folders/1fIJX2uod5-Mix6wERFiYEuu_KMX_KwWB",
+            "https://drive.google.com/drive/folders/1cBNA_ons6SIcFTRhqykirNflSK081GKo",
+            "https://drive.google.com/drive/folders/16vzPKzkHTtK3GM35bvITXG1JJ1Tv5qLn",
+            "https://drive.google.com/drive/folders/1GJAVDWAc7yN3qEnYk3Fy6N7WQWcPks5O",
+            "https://drive.google.com/drive/folders/1zwAco5GxLofJfEYBBbFxdKX0_EeJI-MA",
+            "https://drive.google.com/drive/folders/1Bl7Hq2JIcLF4eDKF3ybdTl1xJnEpFgEk",
+            "https://drive.google.com/drive/folders/1oO9-Vfs5f6WeAwpkTXDkQa0qBgBMOI7P",
+            "https://drive.google.com/drive/folders/12rMtALrAijQQxS3opvREA-gb4Yxa0CkG",
+            "https://drive.google.com/drive/folders/1cFqxxAYjj36I5zjoNZIw38Hlrh5fDeUC",
+            "https://drive.google.com/drive/folders/1fc-KqTHh9N1VVu7cBxYicY1eBErRKR1K",
+            "https://drive.google.com/drive/folders/1dA8IIvL89PagRSYBf3nx9Y8JmYQ5bex7",
+            "https://drive.google.com/drive/folders/1q-q3PaernvbkMuox8Iou6aZaYzQREjIi",
+            "https://drive.google.com/drive/folders/1VxfdKZRlzHPk8_lkYjJIqU1O1eRk1eD7",
+            "https://drive.google.com/drive/folders/1WUsH-8YWrcokpM-tHoGPdh2Up9kTbdDn",
+            "https://drive.google.com/drive/folders/1YVYyHs5EkgUaDRcC4j-3eEFCYbpHw5t7",
+            "https://drive.google.com/drive/folders/1Tn3q2paP2RmXuMq9Ub_0PSuO1e_CCyza"
+        ];
+        
+        // Links das 31 pastas
+        const driveLinks_31 = [
+            "https://drive.google.com/drive/folders/17YgP4XGeajbunk_IIdPMR8BUbwc9xCgW",
+            "https://drive.google.com/drive/folders/1DCW2BxNd-GSSPtF4u8_b6FrUR0guyirB",
+            "https://drive.google.com/drive/folders/1LMemtk0ItvRED2ssoltoyMaF7B38IEwi",
+            "https://drive.google.com/drive/folders/1zOT_T0YTo7bb6Nc8pSYtNVvXBkGoKnx9",
+            "https://drive.google.com/drive/folders/1Duh5MJ_fTKxKx0CmRHXoSnsuAHkwWAfs",
+            "https://drive.google.com/drive/folders/1LCoBfVyryvS_QAoqNzlhe1cwU4qt4y-h",
+            "https://drive.google.com/drive/folders/1EJHWwFi6lRcW-9o2uYUXQTMz2C25xq9A",
+            "https://drive.google.com/drive/folders/1OaJrMS_3oOCslH170zKn_OR0fUFevcqp",
+            "https://drive.google.com/drive/folders/14I9oTZRZTeDm7LysBo4vv5-95dQcnSHV",
+            "https://drive.google.com/drive/folders/17eETfQvbbqXJ16yBC28E82QuKWRrOr6h",
+            "https://drive.google.com/drive/folders/1b6ytQ-xqzlefTge697DMRbpDrCwn7F8-",
+            "https://drive.google.com/drive/folders/1_TU1N8XgPiOFevBIaNHU2RO1VKfamxZa",
+            "https://drive.google.com/drive/folders/14I9oTZRZTeDm7LysBo4vv5-95dQcnSHV",
+            "https://drive.google.com/drive/folders/1bjYEbYe6l0bgsB0YFudM7AtR2eABwaWp",
+            "https://drive.google.com/drive/folders/1lIHw8dgU9KwHFedwTHvzQ2w9K2sVzNu7",
+            "https://drive.google.com/drive/folders/1JHNMzJUN858PFdmMkwa1l3R5vhNGo6bj",
+            "https://drive.google.com/drive/folders/1kshncipTyixjSXs4a_OapFKHbW_qo5PC",
+            "https://drive.google.com/drive/folders/1VjnTzSuoKK7v5yzP8ScEAsO4N2c5cWzx",
+            "https://drive.google.com/drive/folders/1xq2hx3pavRfF-Wn6E34tyQoZ7EY9338O",
+            "https://drive.google.com/drive/folders/1d-m_o28sTy7ZrmqzTWRbphkKGfhtQm9q",
+            "https://drive.google.com/drive/folders/1w2XeRKhHtGuFUgsMpMW0coCAVUG5B33m",
+            "https://drive.google.com/drive/folders/1_WDmAHs2LSTAsJQRqqRTBC-EM8RLfJaM",
+            "https://drive.google.com/drive/folders/1sAGLAQZsRqdCTcnCj0G5WuGDgQeU5ZrX",
+            "https://drive.google.com/drive/folders/1nLSPytN5hNh3UtVJ9jigYnwzZSGc0MOW",
+            "https://drive.google.com/drive/folders/1Iyl1IeU_20zd8KjEpG6a51tlvcLtu7u9",
+            "https://drive.google.com/drive/folders/1PrTJLbJCpw0qlD_pCLIm9LDJzW9by80D",
+            "https://drive.google.com/drive/folders/1bN4rDf1aqIIlnKVAinUYIeyEaOChqB9w",
+            "https://drive.google.com/drive/folders/145k3CDILsLWjqCeU7SgYN2fIdDYRD5Ab",
+            "https://drive.google.com/drive/folders/1XRPtXKG__D-0oqyQGup2qNmWC0jbHfWJ",
+            "https://drive.google.com/drive/folders/1In4SBeWzKt928EUNd9htzmoWEiuLitko",
+            "https://drive.google.com/drive/folders/1I-Ta8PcfFYh1rtG99UxjLnj9FpPIuXhy"
+        ];
+        
+        // Renderiza a vista com as pastas
+        function showInitialContent() {
+            const folderContent = `
+                <h2 class="text-2xl font-bold mb-6">Pastas</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Pasta para os 30 links -->
+                    <div onclick="showFolderContent('Pacote 1')" class="bg-[#18181D] p-6 rounded-xl border border-[#2A2A33] flex flex-col justify-between h-40 hover:border-[#FF6B00] transition-colors cursor-pointer">
+                        <div class="flex items-center text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7.5l7.5 7.5 7.5-7.5m-15 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0z" />
+                            </svg>
+                            <p class="text-sm">30 arquivos</p>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-xl font-bold text-white mb-1">Pacote 1</h3>
+                            <p class="text-sm text-gray-500">Última modificação: Hoje</p>
+                        </div>
+                    </div>
+                    <!-- Pasta para os 17 links -->
+                    <div onclick="showFolderContent('Pacote 2')" class="bg-[#18181D] p-6 rounded-xl border border-[#2A2A33] flex flex-col justify-between h-40 hover:border-[#FF6B00] transition-colors cursor-pointer">
+                        <div class="flex items-center text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7.5l7.5 7.5 7.5-7.5m-15 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0z" />
+                            </svg>
+                            <p class="text-sm">17 arquivos</p>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-xl font-bold text-white mb-1">Pacote 2</h3>
+                            <p class="text-sm text-gray-500">Última modificação: Hoje</p>
+                        </div>
+                    </div>
+                    <!-- Pasta para os 31 links -->
+                    <div onclick="showFolderContent('Pacote 3')" class="bg-[#18181D] p-6 rounded-xl border border-[#2A2A33] flex flex-col justify-between h-40 hover:border-[#FF6B00] transition-colors cursor-pointer">
+                        <div class="flex items-center text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7.5l7.5 7.5 7.5-7.5m-15 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0z" />
+                            </svg>
+                            <p class="text-sm">31 arquivos</p>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-xl font-bold text-white mb-1">Pacote 3</h3>
+                            <p class="text-sm text-gray-500">Última modificação: Hoje</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            mainContent.innerHTML = folderContent;
+        }
+
+        // Renderiza o conteúdo da pasta clicada
+        function showFolderContent(folderName) {
+            let filesHTML = '';
+            let links = [];
+
+            if (folderName === 'Pacote 1') {
+                links = driveLinks_30;
+            } else if (folderName === 'Pacote 2') {
+                links = driveLinks_17;
+            } else if (folderName === 'Pacote 3') {
+                links = driveLinks_31;
+            }
+
+            filesHTML = links.map((url, index) => `
+                <div onclick="window.open('${url}', '_blank')" class="flex items-center justify-between p-4 bg-[#18181D] rounded-xl border border-[#2A2A33] hover:border-[#FF6B00] transition-colors cursor-pointer">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-4">📁</span>
+                        <span class="font-medium text-gray-200">Arquivo ${index + 1}</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <span class="ml-4 hidden md:inline"></span>
+                    </div>
+                </div>
+            `).join('');
+
+            mainContent.innerHTML = `
+                <h2 class="text-2xl font-bold mb-6">${folderName}</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <div onclick="showInitialContent()" class="flex items-center p-4 bg-[#2A2A33] rounded-xl border border-[#2A2A33] hover:border-gray-500 transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        <span class="font-medium text-gray-200">Voltar</span>
+                    </div>
+                    ${filesHTML}
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showInitialContent();
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
